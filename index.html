@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Папа! 🎂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '🎉';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 80px;
+            opacity: 0.3;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .message {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        .gift-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .gift-box::before {
+            content: '🎁';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.8;
+        }
+        .gift-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .gift-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        .download-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+        .bot-info {
+            background: white;
+            border: 2px dashed #e1e5e9;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        .bot-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .bot-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .bot-info li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        .bot-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        .footer {
+            padding: 25px 30px;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+        .candles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .candle {
+            width: 12px;
+            height: 60px;
+            background: #ffd700;
+            border-radius: 6px 6px 0 0;
+            position: relative;
+        }
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 20px;
+            background: radial-gradient(circle, #ff0, #f00);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h1>С Днём Рождения, Папа! 🎂</h1>
+        <div class="subtitle">Самому лучшему отцу в мире</div>
+        <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="message">
+            Дорогой папа! Желаю тебе крепкого здоровья, семейного счастья, 
+            бодрости духа и чтобы каждый день приносил только радость. 
+            Пусть всё задуманное сбывается, а удача не покидает ни на минуту!
+        </div>
+
+        <div class="gift-box">
+            <div class="gift-title">Твой личный инвестиционный робот 🤖</div>
+            <div class="gift-desc">
+                Это подарок для твоего капитала на Московской бирже.<br>
+                Робот торгует <b>без кредитного плеча</b> — только твои собственные деньги, 
+                без риска долгов и маржин-коллов. Консервативный, безопасный, понятный.
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2 style="color: #667eea; margin-bottom: 15px;">📥 Скачать робота</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                Перейди по ссылке ниже, чтобы получить исходный код и инструкцию по установке.
+            </p>
+            <a href="https://github.com/YOUR_USERNAME/moex-papa-bot" class="download-btn" target="_blank">
+                🚀 Открыть на GitHub
+            </a>
+        </div>
+
+        <div class="bot-info">
+            <h3>📋 Что внутри:</h3>
+            <ul>
+                <li>Без плеча — только свои средства</li>
+                <li>Без мартингейла и разгона позиций</li>
+                <li>Реальные комиссии и спреды учтены</li>
+                <li>28 акций MOEX, таймфрейм 10 минут</li>
+                <li>Простой запуск одной командой</li>
+                <li>Понятная инструкция для старта</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        Сделано с любовью 💖 · Твой торговый робот для MOEX
+    </div>
+</div>
+
+<script>
+// Создаём конфетти при загрузке
+function createConfetti() {
+    const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffa500', '#ff69b4'];
+    for (let i = 0; i < 50; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.top = Math.random() * -20 + 'vh';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        conf.style.opacity = Math.random();
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+    }
+}
+createConfetti();
+setInterval(createConfetti, 8000);
+</script>
+
+</body>
+</html>
